@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Sum - Leetcode Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #030712; color: #e5e7eb; }
+        /* Custom styling for code blocks */
+        pre { background-color: #111827; border: 1px solid #374151; }
+        code { color: #34d399; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+</head>
+<body class="min-h-screen p-8 antialiased selection:bg-indigo-500 selection:text-white">
+    <div class="max-w-3xl mx-auto mt-10">
+        
+        <a href="/" class="text-indigo-400 hover:text-indigo-300 text-sm font-medium mb-6 inline-flex items-center transition-colors">
+            &larr; Back to Tracker
+        </a>
+        <h1 class="text-4xl font-bold text-white mb-4 tracking-tight">1. Two Sum</h1>
+        
+        <div class="flex gap-2 mb-8">
+            <span class="px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 text-sm font-medium">Easy</span>
+            <span class="px-3 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700 text-sm">Array</span>
+            <span class="px-3 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700 text-sm">Hash Table</span>
+        </div>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-white mb-3 border-b border-gray-800 pb-2">The "Aha!" Moment</h2>
+            <p class="text-gray-400 leading-relaxed mb-4">
+                The brute force way is to use a nested loop to check every pair, which takes <strong class="text-gray-200 font-mono text-sm">O(n²)</strong> time. 
+            </p>
+            <p class="text-gray-400 leading-relaxed">
+                The optimized approach uses a <strong>Hash Map</strong>. As we iterate through the array, we calculate the <code class="bg-gray-800 px-1 rounded text-sm">complement</code> needed to reach the target 
+                (<code class="bg-gray-800 px-1 rounded text-sm">target - current_number</code>). If that complement is already in our Hash Map, we've found our pair! If not, we store the current number and its index in the map for future checks.
+            </p>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-white mb-3 border-b border-gray-800 pb-2">Optimal Solution (JavaScript)</h2>
+            <pre class="p-4 rounded-lg overflow-x-auto text-sm">
+<code>function twoSum(nums, target) {
+    const map = new Map(); // Stores { number: index }
+
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+
+        // If we have seen the complement before, return the indices
+        if (map.has(complement)) {
+            return [map.get(complement), i];
+        }
+
+        // Otherwise, add the current number to the map
+        map.set(nums[i], i);
+    }
+    
+    return []; // Fallback, though the problem guarantees a solution
+}</code></pre>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-white mb-3 border-b border-gray-800 pb-2">Complexity</h2>
+            <ul class="list-disc list-inside text-gray-400 space-y-2">
+                <li><strong class="text-gray-200">Time Complexity:</strong> O(N) — We traverse the array exactly once. Map lookups take O(1) time.</li>
+                <li><strong class="text-gray-200">Space Complexity:</strong> O(N) — In the worst-case scenario (no pair found until the end), we store every element in the map.</li>
+            </ul>
+        </section>
+
+    </div>
+</body>
+</html>
